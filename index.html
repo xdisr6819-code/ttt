@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="XBITS SPEEDTEST — Internet speed test">
+<title>XBITS SPEEDTEST</title>
+<style>
+:root{--blue:#1267b1;--blue2:#1d83d2;--navy:#132b45;--ink:#243449;--muted:#718096;--line:#e5ebf1;--bg:#f4f7fa;--green:#20a879}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+button{font:inherit;cursor:pointer}.top{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center}.topin{width:min(1100px,calc(100% - 32px));margin:auto;display:flex;align-items:center;justify-content:space-between}.logo{font-size:21px;font-weight:800;letter-spacing:.5px;color:var(--navy)}.logo b{color:var(--blue)}.tag{font-size:10px;color:#fff;background:var(--blue);padding:3px 7px;border-radius:4px;margin-left:8px;vertical-align:3px}.lang{border:1px solid var(--line);background:white;border-radius:6px;padding:7px 11px;color:var(--ink)}
+.wrap{width:min(1000px,calc(100% - 28px));margin:28px auto 45px}.hero{text-align:center;margin-bottom:20px}.hero h1{font-size:27px;color:var(--navy);margin:0 0 4px}.hero p{margin:0;color:var(--muted);font-size:14px}
+.card{background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 5px 22px #1b35500a}.test-card{padding:24px 26px}.startrow{display:flex;justify-content:center;margin:0 0 18px}.start{background:var(--blue);color:#fff;border:0;border-radius:5px;padding:11px 38px;font-weight:700;letter-spacing:.4px;min-width:150px}.start:hover{background:#0e5798}.start:disabled{opacity:.55;cursor:wait}.cancel{display:none;margin-left:8px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:5px;padding:10px 15px}
+.gaugearea{display:flex;justify-content:center;align-items:center;min-height:255px;position:relative}.gauge{width:225px;height:225px;position:relative}.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}.track{fill:none;stroke:#e8eef4;stroke-width:12}.arc{fill:none;stroke:var(--blue2);stroke-width:12;stroke-linecap:round;stroke-dasharray:628;stroke-dashoffset:628;transition:stroke-dashoffset .25s}.read{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.read small{font-size:12px;color:var(--muted);letter-spacing:1px}.number{font-size:48px;line-height:1.1;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}.unit{font-size:14px;color:var(--muted)}.status{font-size:12px;color:var(--blue);font-weight:700;min-height:20px;margin-top:5px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 22px}.metric{border:1px solid var(--line);border-radius:7px;padding:13px 10px;text-align:center;background:#fbfcfe}.metric label{font-size:12px;color:var(--muted);display:block}.metric strong{font-size:26px;color:var(--navy);display:block;line-height:1.4;font-weight:700}.metric em{font-style:normal;font-size:12px;color:var(--muted)}.progressline{height:4px;background:#edf2f7;border-radius:8px;overflow:hidden;margin:0 auto 12px;max-width:420px;visibility:hidden}.progressline div{height:100%;width:0;background:var(--blue2);transition:width .2s}
+.info{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-top:16px;gap:12px}.infoitem{min-width:0}.infoitem span{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}.infoitem b{font-size:13px;color:var(--ink);overflow-wrap:anywhere}.summary{margin-top:18px;padding:20px 22px}.summary-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}.summary h2{font-size:16px;color:var(--navy);margin:0}.actions{display:flex;gap:7px;flex-wrap:wrap}.secondary{border:1px solid #d7e2ec;background:white;color:var(--blue);border-radius:5px;padding:7px 11px;font-size:12px}.summarygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.sumitem{font-size:12px;color:var(--muted)}.sumitem b{display:block;font-size:16px;color:var(--navy);margin-top:3px}.hint{font-size:11px;color:#8995a4;line-height:1.6;margin:18px 2px 0;text-align:center}
+footer{text-align:center;font-size:11px;color:#8793a1;padding:0 15px 24px}
+@media(max-width:680px){.wrap{margin-top:20px}.test-card{padding:18px 14px}.metrics{grid-template-columns:repeat(2,1fr);gap:8px}.info{grid-template-columns:repeat(2,1fr);row-gap:13px}.summarygrid{grid-template-columns:repeat(2,1fr)}.summary-head{align-items:flex-start;flex-direction:column}.hero h1{font-size:23px}.gauge{width:205px;height:205px}}
+@media print{body{background:#fff}.top,.hero .sub,.startrow,.progressline,.hint,footer,.actions{display:none!important}.wrap{width:100%;margin:0}.card{box-shadow:none}.summary{break-inside:avoid}.test-card{border:0}.summary{border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><div class="logo">XBITS <b>SPEEDTEST</b></div><button class="lang" id="lang">EN</button></div></header>
+<div class="wrap">
+<section class="hero"><h1 id="title">ทดสอบความเร็วอินเทอร์เน็ต</h1><p class="sub" id="subtitle">ตรวจสอบคุณภาพการเชื่อมต่ออินเทอร์เน็ตของคุณ</p></section>
+<section class="card test-card">
+ <div class="startrow"><button class="start" id="start">START</button><button class="cancel" id="cancel">CANCEL</button></div>
+ <div class="gaugearea"><div class="gauge"><svg viewBox="0 0 220 220"><circle class="track" cx="110" cy="110" r="100"/><circle class="arc" id="arc" cx="110" cy="110" r="100"/></svg><div class="read"><small id="currentLabel">SPEED</small><div class="number" id="current">0.0</div><div class="unit">Mbps</div><div class="status" id="status">READY</div></div></div></div>
+ <div class="progressline" id="progress"><div id="bar"></div></div>
+ <div class="metrics">
+  <div class="metric"><label>DOWNLOAD</label><strong id="download">0.0</strong><em>Mbps</em></div>
+  <div class="metric"><label>UPLOAD</label><strong id="upload">0.0</strong><em>Mbps</em></div>
+  <div class="metric"><label>PING</label><strong id="ping">-</strong><em>ms</em></div>
+  <div class="metric"><label>JITTER</label><strong id="jitter">-</strong><em>ms</em></div>
+ </div>
+ <div class="info">
+  <div class="infoitem"><span>IP Address</span><b id="ip">Loading...</b></div>
+  <div class="infoitem"><span>ASN</span><b id="asn">-</b></div>
+  <div class="infoitem"><span>ISP / Provider</span><b id="isp">-</b></div>
+  <div class="infoitem"><span>Date / Time</span><b id="date">-</b></div>
+ </div>
+</section>
+<section class="card summary">
+ <div class="summary-head"><h2 id="summaryTitle">Test Completed</h2><div class="actions"><button class="secondary" id="jpg">Save JPG</button><button class="secondary" id="pdf">Save PDF</button><button class="secondary" id="again">Test Again</button></div></div>
+ <div class="summarygrid">
+  <div class="sumitem">Download<b id="sdown">0.0 Mbps</b></div><div class="sumitem">Upload<b id="sup">0.0 Mbps</b></div><div class="sumitem">Ping / Jitter<b id="sping">- / - ms</b></div><div class="sumitem">IP Address<b id="sip">-</b></div>
+  <div class="sumitem">ISP<b id="sisp">-</b></div><div class="sumitem">Device Location<b id="location">Not requested</b></div><div class="sumitem">Server Location<b id="server">Cloudflare Edge</b></div><div class="sumitem">Date / Time<b id="sdate">-</b></div>
+ </div>
+</section>
+<p class="hint" id="hint">หมายเหตุ: เว็บไซต์นี้โฮสต์บน GitHub Pages และใช้ Cloudflare เป็นปลายทางทดสอบ จึงไม่ใช่เซิร์ฟเวอร์ CAT/NT และไม่สามารถระบุตำแหน่งเซิร์ฟเวอร์ทดสอบที่แน่นอนได้</p>
+</div>
+<footer>XBITS SPEEDTEST · GitHub Pages Edition · Independent project, not affiliated with NT</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),BASE='https://speed.cloudflare.com';let lang='th',controller=null,busy=false,meta={ip:'-',asn:'-',isp:'-',colo:'-'},last={down:0,up:0,ping:0,jitter:0,date:null};
+function n(v){return Number.isFinite(v)?v.toFixed(1):'-'}function setCurrent(v){$('current').textContent=n(v);$('arc').style.strokeDashoffset=628-Math.min(Math.max(v,0),1000)/1000*560}
+function progress(v){$('progress').style.visibility='visible';$('bar').style.width=Math.max(0,Math.min(v,100))+'%'}
+function setStatus(s){$('status').textContent=s}
+function reset(){last={down:0,up:0,ping:0,jitter:0,date:null};for(let id of ['download','upload'])$(id).textContent='0.0';for(let id of ['ping','jitter'])$(id).textContent='-';setCurrent(0);$('summaryTitle').textContent='Test in progress'}
+async function request(url,opt={},signal){let c=new AbortController(),abort=()=>c.abort();signal?.addEventListener('abort',abort,{once:true});let tm=setTimeout(()=>c.abort(),15000);try{let r=await fetch(url,{...opt,cache:'no-store',signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return {r,ms:performance.now()}}finally{clearTimeout(tm);signal?.removeEventListener('abort',abort)}}
+async function pingTest(signal){let a=[];for(let i=0;i<8;i++){let {r,ms}=await request(BASE+'/__down?bytes=1&x='+Math.random(),{},signal);await r.arrayBuffer();a.push(performance.now()-ms);progress(4+i/8*12)}a.sort((x,y)=>x-y);let ping=(a[3]+a[4])/2,j=a.slice(1).map((v,i)=>Math.abs(v-a[i]));return {ping,jitter:j.reduce((x,y)=>x+y,0)/j.length}}
+async function speedTest(type,seconds,signal){let begin=performance.now(),end=begin+seconds*1000,bytes=0,done=0,rate=0;let ticker=setInterval(()=>{rate=bytes*8/1e6/Math.max(.1,(performance.now()-begin)/1000);setCurrent(rate);progress((type==='down'?16:58)+Math.min(1,(performance.now()-begin)/(seconds*1000))*40)},220);async function worker(){while(performance.now()<end&&!signal.aborted){if(type==='down'){let {r}=await request(BASE+'/__down?bytes=6000000&x='+Math.random(),{},signal);let b=await r.arrayBuffer();bytes+=b.byteLength;done++}else{let body=new Uint8Array(750000);let {r}=await request(BASE+'/__up?x='+Math.random(),{method:'POST',headers:{'Content-Type':'application/octet-stream'},body},signal);await r.arrayBuffer();bytes+=body.byteLength;done++}}}try{await Promise.all([worker(),worker(),worker()])}finally{clearInterval(ticker)}if(signal.aborted)throw new DOMException('Aborted','AbortError');if(!done)throw Error('No completed transfers');return bytes*8/1e6/((performance.now()-begin)/1000)}
+async function networkInfo(){try{let {r}=await request('https://www.cloudflare.com/cdn-cgi/trace');let txt=await r.text(),o=Object.fromEntries(txt.trim().split('\n').map(x=>x.split('=')));meta.ip=o.ip||'-';meta.colo=o.colo||'-';$('ip').textContent=meta.ip;$('server').textContent='Cloudflare Edge ('+meta.colo+')';$('sip').textContent=meta.ip}catch{$('ip').textContent='Unavailable'}
+try{let {r}=await request('https://ipwho.is/');let j=await r.json();if(j.success){meta.asn=j.connection?.asn?'AS'+j.connection.asn:'-';meta.isp=j.connection?.isp||j.connection?.org||'-';$('asn').textContent=meta.asn;$('isp').textContent=meta.isp;$('sisp').textContent=meta.isp}}catch{$('asn').textContent='Unavailable';$('isp').textContent='Unavailable'}}
+function updateSummary(){ $('sdown').textContent=n(last.down)+' Mbps';$('sup').textContent=n(last.up)+' Mbps';$('sping').textContent=n(last.ping)+' / '+n(last.jitter)+' ms';$('sip').textContent=meta.ip;$('sdate').textContent=last.date?last.date.toLocaleString():'-';$('date').textContent=last.date?last.date.toLocaleString():'-'}
+async function run(){if(busy)return;busy=true;controller=new AbortController();let sig=controller.signal;$('start').disabled=true;$('cancel').style.display='inline-block';reset();try{setStatus('PING');let p=await pingTest(sig);last.ping=p.ping;last.jitter=p.jitter;$('ping').textContent=n(p.ping);$('jitter').textContent=n(p.jitter);setStatus('DOWNLOAD');let d=await speedTest('down',10,sig);last.down=d;$('download').textContent=n(d);setStatus('UPLOAD');let u=await speedTest('up',8,sig);last.up=u;$('upload').textContent=n(u);last.date=new Date();setCurrent(d);progress(100);setStatus('COMPLETED');$('summaryTitle').textContent='Test Completed';updateSummary()}catch(e){setStatus(sig.aborted?'CANCELLED':'TEST FAILED');$('summaryTitle').textContent=sig.aborted?'Test Cancelled':'Test Failed';console.error(e)}finally{busy=false;controller=null;$('start').disabled=false;$('start').textContent='TEST AGAIN';$('cancel').style.display='none';$('progress').style.visibility='hidden'}}
+$('start').onclick=run;$('again').onclick=run;$('cancel').onclick=()=>controller?.abort();
+$('pdf').onclick=()=>window.print();
+$('jpg').onclick=()=>{const c=document.createElement('canvas');c.width=1200;c.height=760;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#132b45';x.font='bold 42px Arial';x.fillText('XBITS SPEEDTEST',70,85);x.font='24px Arial';x.fillStyle='#718096';x.fillText('Test Completed',70,130);let vals=[['DOWNLOAD',n(last.down)+' Mbps'],['UPLOAD',n(last.up)+' Mbps'],['PING',n(last.ping)+' ms'],['JITTER',n(last.jitter)+' ms'],['IP ADDRESS',meta.ip],['ASN',meta.asn],['ISP / PROVIDER',meta.isp],['DATE / TIME',last.date?last.date.toLocaleString():'-'],['SERVER','Cloudflare Edge ('+meta.colo+')']];vals.forEach((v,i)=>{let col=i%2,row=Math.floor(i/2),xx=70+col*550,yy=220+row*105;x.fillStyle='#f4f7fa';x.fillRect(xx,yy,490,78);x.fillStyle='#718096';x.font='16px Arial';x.fillText(v[0],xx+18,yy+27);x.fillStyle='#132b45';x.font='bold 25px Arial';x.fillText(v[1],xx+18,yy+59)});x.fillStyle='#8793a1';x.font='14px Arial';x.fillText('Independent GitHub Pages speed test using Cloudflare endpoints.',70,710);let a=document.createElement('a');a.download='xbits-speedtest.jpg';a.href=c.toDataURL('image/jpeg',.92);a.click()};
+$('lang').onclick=()=>{lang=lang==='th'?'en':'th';$('lang').textContent=lang==='th'?'EN':'TH';$('title').textContent=lang==='th'?'ทดสอบความเร็วอินเทอร์เน็ต':'Internet Speed Test';$('subtitle').textContent=lang==='th'?'ตรวจสอบคุณภาพการเชื่อมต่ออินเทอร์เน็ตของคุณ':'Check your internet connection quality';$('hint').textContent=lang==='th'?'หมายเหตุ: เว็บไซต์นี้โฮสต์บน GitHub Pages และใช้ Cloudflare เป็นปลายทางทดสอบ จึงไม่ใช่เซิร์ฟเวอร์ CAT/NT และไม่สามารถระบุตำแหน่งเซิร์ฟเวอร์ทดสอบที่แน่นอนได้':'Note: Hosted on GitHub Pages and tested against Cloudflare endpoints. This is not a CAT/NT server and the exact test-server location cannot be guaranteed.'};
+$('location').textContent='Not requested';networkInfo();
+</script>
+</body></html>
